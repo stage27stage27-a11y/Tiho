@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="тихо">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<title>тихо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1a2e;--surf:#26253f;--text:#f0effe;--muted:#b6b4d4;--acc:#c3b5ff;--tint:#36335e;--shadow:rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:Nunito,system-ui,sans-serif;font-size:16px;font-weight:600}
+body{min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+#app{max-width:560px;margin:0 auto;padding-bottom:120px;min-height:100vh}
+.head{padding:26px 22px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.head h1{font-size:27px;font-weight:900;line-height:1.2}
+.head p{margin-top:8px;color:var(--muted);font-size:15px}
+.wrap{padding:0 16px;display:flex;flex-direction:column;gap:14px}
+.card{display:flex;flex-direction:column;gap:12px;padding:10px 10px 16px;border-radius:28px;background:var(--surf)}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--tint)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dur{position:absolute;right:10px;bottom:10px;background:var(--surf);font-size:12px;font-weight:800;padding:3px 9px;border-radius:12px}
+.ctext{padding:0 8px;display:flex;flex-direction:column;gap:8px}
+.ttl{font-size:17px;font-weight:800;line-height:1.3}
+.meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.dot{width:22px;height:22px;border-radius:50%;flex:none;background:var(--tint);display:grid;place-items:center;font-weight:900;font-size:11px;overflow:hidden}
+.dot img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;align-items:center;gap:14px;padding:8px;border-radius:22px;background:var(--surf)}
+.row .rt{width:112px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;flex:none;background:var(--tint)}
+.row .rt img{width:100%;height:100%;object-fit:cover;display:block}
+.row b{display:block;font-size:15px;font-weight:800;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:22px;background:var(--surf);font-size:14px;font-weight:800}
+.soft{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:28px;background:var(--tint);font-size:15px;font-weight:700;line-height:1.4}
+.btn{min-height:52px;padding:0 22px;border-radius:26px;background:var(--acc);color:var(--bg);font-weight:900;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.alt{background:var(--surf);color:var(--text);font-weight:800}
+.back{width:44px;height:44px;border-radius:22px;background:var(--surf);display:grid;place-items:center;margin:14px 16px 6px}
+.acts{display:flex;gap:10px}
+.acts>*{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;border-radius:22px;background:var(--tint);font-size:12px;font-weight:800;text-align:center}
+.acts .on{background:var(--acc);color:var(--bg)}
+.desc{padding:14px 16px;border-radius:22px;background:var(--surf);font-size:14px;line-height:1.55;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
+.linkrow{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 10px 0 18px;border-radius:22px;background:var(--surf);font-size:15px;font-weight:800}
+.chev{width:36px;height:36px;border-radius:18px;background:var(--tint);display:grid;place-items:center}
+.player{position:relative;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#000;margin:0 16px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+h2{font-size:18px;font-weight:900;margin:6px 6px 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:18px;min-height:120px;border-radius:28px;background:var(--tint)}
+.tile.wide{grid-column:span 2}
+.tile .ic{width:42px;height:42px;border-radius:21px;background:var(--surf);display:grid;place-items:center}
+.tile b{display:block;font-size:17px;font-weight:900}
+.tile small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.badge{padding:4px 12px;border-radius:14px;background:var(--tint);font-size:12px;font-weight:800;white-space:nowrap}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;color:var(--muted);font-weight:700;padding-left:6px}
+.input,select.input{width:100%;min-height:52px;border:0;border-radius:26px;padding:0 20px;background:var(--surf);color:var(--text);font-weight:700;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.input:focus{box-shadow:0 0 0 2px var(--acc)}
+.search{display:flex;align-items:center;gap:10px;min-height:56px;border-radius:28px;background:var(--surf);padding:0 20px;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--text);font-weight:700;font-size:16px}
+.cm{display:flex;gap:12px;padding:14px;border-radius:22px;background:var(--surf)}
+.cm .who{font-size:13px;font-weight:800}
+.cm .who span{color:var(--muted);font-weight:600}
+.cm .tx{font-size:15px;line-height:1.45;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere}
+nav.tabs{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:30px;background:var(--surf);box-shadow:0 10px 30px var(--shadow);z-index:10}
+nav.tabs a{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;min-width:48px;padding:0 12px;border-radius:24px;color:var(--muted);font-size:14px;font-weight:800}
+nav.tabs a.on{background:var(--tint);color:var(--text);padding:0 18px}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.err{padding:16px 18px;border-radius:22px;background:#4a2840;color:#ffd7e6;font-size:14px;line-height:1.5}
+.load{padding:40px 22px;color:var(--muted);text-align:center}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto;padding:16px 18px;border-radius:22px;background:var(--acc);color:var(--bg);font-weight:800;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:20}
+.toast button{min-height:40px;padding:0 14px;border-radius:20px;background:var(--bg);color:var(--text);font-weight:800}
+.sw{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;border-radius:22px;background:var(--surf)}
+.sw>div{flex:1}
+.sw small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.sw select{width:auto;min-height:44px;padding:0 14px;border-radius:22px;background:var(--tint);border:0;color:var(--text);font-weight:800}
+.steps{padding-left:22px;line-height:1.6;font-size:15px;color:var(--muted)}
+.steps b{color:var(--text)}
+code{background:var(--tint);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+'use strict';
+// ====== настройки и хранилище ======
+const SCOPE = 'https://www.googleapis.com/auth/youtube.readonly';
+const API = 'https://www.googleapis.com/youtube/v3/';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('tiho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('tiho_' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('tiho_' + k); } catch (e) {} }
+};
+const cfg = Object.assign({ clientId: '', shortsMax: 180, days: 14, rest: 45 }, store.get('cfg', {}));
+const saveCfg = () => store.set('cfg', cfg);
+let auth = store.get('auth', null);           // {token, exp}
+let watched = store.get('watched', {});       // id -> {t, title, ch, thumb}
+let later = store.get('later', []);           // [{id,title,ch,thumb,dur}]
+const mem = { videos: {}, search: null, searchQ: '' };
+
+// ====== утилиты ======
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const plural = (n, a, b, c) => { n = Math.abs(n) % 100; const m = n % 10; if (n > 10 && n < 20) return c; if (m > 1 && m < 5) return b; if (m === 1) return a; return c; };
+function ago(iso) {
+  const m = Math.floor((Date.now() - Date.parse(iso)) / 60000);
+  if (m < 60) return m <= 1 ? 'только что' : m + ' ' + plural(m, 'минуту', 'минуты', 'минут') + ' назад';
+  const h = Math.floor(m / 60); if (h < 24) return h + ' ' + plural(h, 'час', 'часа', 'часов') + ' назад';
+  const d = Math.floor(h / 24); if (d === 1) return 'вчера';
+  if (d < 30) return d + ' ' + plural(d, 'день', 'дня', 'дней') + ' назад';
+  const mo = Math.floor(d / 30); if (mo < 12) return mo + ' ' + plural(mo, 'месяц', 'месяца', 'месяцев') + ' назад';
+  const y = Math.floor(mo / 12); return y + ' ' + plural(y, 'год', 'года', 'лет') + ' назад';
+}
+function isoDur(s) { const m = /P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(s || ''); if (!m) return 0; return (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0); }
+function fmtDur(t) { const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
+const thumbOf = sn => (sn.thumbnails && (sn.thumbnails.medium || sn.thumbnails.high || sn.thumbnails.default) || {}).url || '';
+function greet() { const h = new Date().getHours(); return h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер'; }
+const IC = {
+  home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  lib: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 9v6l5-3z"/>', back: '<path d="M15 5l-7 7 7 7"/>',
+  clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', share: '<path d="M12 4v11M8 8l4-4 4 4M5 14v5h14v-5"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>', heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  hist: '<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/><path d="M12 8v4l3 2"/>', out: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'
+};
+const ic = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const sun = `<svg width="52" height="52" viewBox="0 0 56 56" aria-hidden="true" style="flex:none"><circle cx="28" cy="28" r="14" fill="#c3b5ff" opacity=".85"/><circle cx="28" cy="28" r="24" fill="none" stroke="#c3b5ff" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" opacity=".6"/></svg>`;
+function toast(text, btn) {
+  const t = $('#toast');
+  t.innerHTML = `<div class="toast" role="status"><span>${esc(text)}</span>${btn ? `<button id="tbtn">${esc(btn)}</button>` : ''}</div>`;
+  if (btn) $('#tbtn').onclick = () => t.innerHTML = '';
+  else setTimeout(() => t.innerHTML = '', 2200);
+}
+
+// ====== вход через Google (OAuth, токен в адресной строке) ======
+function redirectUri() { return location.origin + location.pathname; }
+function login(prompt) {
+  const state = Math.random().toString(36).slice(2);
+  try { sessionStorage.setItem('tiho_state', state); } catch (e) {}
+  const p = new URLSearchParams({ client_id: cfg.clientId, redirect_uri: redirectUri(), response_type: 'token', scope: SCOPE, include_granted_scopes: 'true', state });
+  if (prompt) p.set('prompt', prompt);
+  location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + p.toString();
+}
+function takeTokenFromUrl() {
+  if (!location.hash.includes('access_token=') && !location.hash.includes('error=')) return;
+  const p = new URLSearchParams(location.hash.slice(1));
+  let st = null; try { st = sessionStorage.getItem('tiho_state'); } catch (e) {}
+  if (p.get('access_token') && (!st || st === p.get('state'))) {
+    auth = { token: p.get('access_token'), exp: Date.now() + (+p.get('expires_in') || 3600) * 1000 - 60000 };
+    store.set('auth', auth);
+  } else if (p.get('error')) {
+    toast('Вход не удался: ' + p.get('error'), 'Ок');
+  }
+  history.replaceState(null, '', location.pathname + '#home');
+}
+const loggedIn = () => cfg.demo || (auth && auth.token && auth.exp > Date.now());
+function startDemo() { cfg.demo = true; saveCfg(); ['feed', 'subs', 'me'].forEach(k => store.del(k)); location.hash = '#home'; render(); }
+function logout() {
+  if (cfg.demo) { cfg.demo = false; saveCfg(); ['feed', 'subs', 'me'].forEach(k => store.del(k)); location.hash = '#home'; render(); return; }
+  if (auth && auth.token) fetch('https://oauth2.googleapis.com/revoke?token=' + encodeURIComponent(auth.token), { method: 'POST' }).catch(() => {});
+  auth = null; store.del('auth'); store.del('feed'); store.del('subs'); store.del('me');
+  location.hash = '#home'; render();
+}
+
+// ====== YouTube Data API ======
+class AuthErr extends Error {}
+async function api(path, params) {
+  if (cfg.demo) return demoApi(path, params);
+  if (!loggedIn()) throw new AuthErr('нужен вход');
+  const r = await fetch(API + path + '?' + new URLSearchParams(params), { headers: { Authorization: 'Bearer ' + auth.token } });
+  if (r.status === 401) { auth = null; store.del('auth'); throw new AuthErr('сессия закончилась'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const reason = j.error && j.error.errors && j.error.errors[0] && j.error.errors[0].reason;
+    const e = new Error(reason === 'quotaExceeded' ? 'На сегодня закончилась бесплатная квота YouTube API. Она обновится ночью по времени США.' : (j.error && j.error.message) || ('Ошибка ' + r.status));
+    e.reason = reason; throw e;
+  }
+  return j;
+}
+// ====== демо-режим: ненастоящие данные, чтобы посмотреть интерфейс без входа ======
+const D_CH = [
+  ['Инженерные заметки', '#3a5a4a'], ['Кухня без спешки', '#6a4a32'], ['Физика на пальцах', '#34507a'], ['Карты и маршруты', '#3f3a6e'],
+  ['Тихая история', '#5a3e66'], ['Теория звука', '#6a3a44'], ['Гараж', '#41505a'], ['Hola, мир', '#6a5a2e']
+].map(([title, color], i) => ({ id: 'UCdemo' + i, title, color }));
+const D_V = {};
+[
+  ['Как устроен двигатель внутреннего сгорания', 0, 1122, 2], ['Хлеб на закваске: полный разбор за один вечер', 1, 1570, 5],
+  ['Почему небо голубое — объяснение без формул', 2, 545, 26], ['Пешком по Кавказу: неделя в горах', 3, 2480, 30],
+  ['Как строили первые метро', 4, 1980, 50], ['Разбор джазового стандарта за 15 минут', 5, 912, 75],
+  ['Ремонт велосипеда своими руками', 6, 1368, 96], ['Испанский: 100 фраз для поездки', 7, 1710, 120],
+  ['Почему мосты не падают', 0, 1265, 170], ['Закваска с нуля за 7 дней — дневник', 1, 1200, 200],
+  ['Как работает GPS — простыми словами', 2, 700, 230], ['Шорт: самый быстрый рецепт', 1, 42, 3], ['Шорт: мост за 30 секунд', 0, 30, 8],
+  ['Прямой эфир: вопросы и ответы', 4, 3600, 1, 'live']
+].forEach(([title, c, dur, h, live], i) => {
+  const id = 'demo' + String(i).padStart(2, '0');
+  D_V[id] = { id, title, ch: D_CH[c].title, chId: D_CH[c].id, dur, pub: new Date(Date.now() - h * 3600e3).toISOString(), live: live || 'none', color: D_CH[c].color,
+    desc: 'Это демо-видео: так будет выглядеть описание.\n\nГлавы:\n0:00 Вступление\n2:14 Основная часть\n7:40 Итоги' };
+});
+const D_PL = [['PLdemo1', 'Для тренировок', ['demo03', 'demo06', 'demo07']], ['PLdemo2', 'Учу испанский', ['demo07', 'demo04']], ['PLdemo3', 'Рецепты', ['demo01', 'demo09']]];
+const D_CM = [['Саша', 'Лучшее объяснение, что я видел. Спасибо!', 2], ['Оля', 'Можно продолжение?', 1], ['Дима', 'Смотрел с сыном, ему 10 — всё понял.', 5], ['Ника', 'Монтаж на 7:40 — просто огонь.', 9]];
+function svgThumb(color, k) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="${color}"/><circle cx="${60 + (k * 37) % 200}" cy="${50 + (k * 23) % 80}" r="70" fill="#ffffff" opacity=".08"/><circle cx="${250 - (k * 29) % 120}" cy="140" r="50" fill="#ffffff" opacity=".06"/></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const isoOf = t => 'PT' + Math.floor(t / 3600) + 'H' + Math.floor(t % 3600 / 60) + 'M' + (t % 60) + 'S';
+const dItem = v => ({ id: v.id, snippet: { title: v.title, channelTitle: v.ch, channelId: v.chId, publishedAt: v.pub, description: v.desc, liveBroadcastContent: v.live, thumbnails: { medium: { url: svgThumb(v.color, +v.id.slice(4)) } } }, contentDetails: { duration: isoOf(v.dur) } });
+async function demoApi(path, p) {
+  await new Promise(r => setTimeout(r, 250));
+  const all = Object.values(D_V);
+  if (path === 'channels') {
+    if (p.mine) return { items: [{ snippet: { title: 'Алексей', thumbnails: {} } }] };
+    const c = D_CH.find(x => x.id === p.id);
+    return { items: c ? [{ snippet: { title: c.title, thumbnails: {} }, contentDetails: { relatedPlaylists: { uploads: 'UU' + c.id.slice(2) } } }] : [] };
+  }
+  if (path === 'subscriptions') return { items: D_CH.map(c => ({ snippet: { title: c.title, resourceId: { channelId: c.id }, thumbnails: {} } })) };
+  if (path === 'playlistItems') {
+    const pid = p.playlistId; let ids;
+    if (pid.startsWith('UU')) ids = all.filter(v => v.chId === 'UC' + pid.slice(2)).map(v => v.id);
+    else ids = (D_PL.find(x => x[0] === pid) || [0, 0, []])[2];
+    return { items: ids.map(id => ({ contentDetails: { videoId: id, videoPublishedAt: D_V[id].pub } })) };
+  }
+  if (path === 'videos') {
+    if (p.myRating) return { items: ['demo02', 'demo05', 'demo08', 'demo10'].map(id => dItem(D_V[id])) };
+    return { items: String(p.id).split(',').filter(id => D_V[id]).map(id => dItem(D_V[id])) };
+  }
+  if (path === 'commentThreads') return { items: D_CM.map(([n, t, h]) => ({ snippet: { topLevelComment: { snippet: { authorDisplayName: '@' + n, authorProfileImageUrl: '', textDisplay: t, publishedAt: new Date(Date.now() - h * 3600e3).toISOString() } } } })) };
+  if (path === 'search') { const q = String(p.q).toLowerCase(); const hit = all.filter(v => (v.title + ' ' + v.ch).toLowerCase().includes(q)); return { items: (hit.length ? hit : all).map(v => ({ id: { videoId: v.id } })) }; }
+  if (path === 'playlists') {
+    const list = p.id ? D_PL.filter(x => x[0] === p.id) : D_PL;
+    return { items: list.map(([id, title, ids]) => ({ id, snippet: { title, thumbnails: { medium: { url: svgThumb(D_V[ids[0]].color, 3) } } }, contentDetails: { itemCount: ids.length } })) };
+  }
+  return { items: [] };
+}
+
+async function pool(items, n, fn) { let i = 0; const run = async () => { while (i < items.length) { const k = i++; await fn(items[k]); } }; await Promise.all(Array.from({ length: Math.min(n, items.length) }, run)); }
+async function getMe() {
+  const c = store.get('me', null); if (c) return c;
+  const j = await api('channels', { part: 'snippet', mine: 'true' });
+  const it = j.items && j.items[0];
+  const me = { name: it ? it.snippet.title : '', avatar: it ? thumbOf(it.snippet) : '' };
+  store.set('me', me); return me;
+}
+async function getSubs(force) {
+  const c = store.get('subs', null);
+  if (!force && c && Date.now() - c.t < 6 * 3600e3) return c.items;
+  let items = [], pageToken = '';
+  for (let k = 0; k < 10; k++) {
+    const q = { part: 'snippet', mine: 'true', maxResults: 50, order: 'alphabetical' }; if (pageToken) q.pageToken = pageToken;
+    const j = await api('subscriptions', q);
+    items = items.concat(j.items.map(s => ({ id: s.snippet.resourceId.channelId, title: s.snippet.title, avatar: thumbOf(s.snippet) })));
+    if (!j.nextPageToken) break; pageToken = j.nextPageToken;
+  }
+  store.set('subs', { t: Date.now(), items }); return items;
+}
+function mapVideo(v) {
+  return { id: v.id, title: v.snippet.title, ch: v.snippet.channelTitle, chId: v.snippet.channelId, pub: v.snippet.publishedAt,
+    dur: isoDur(v.contentDetails && v.contentDetails.duration), thumb: thumbOf(v.snippet), desc: v.snippet.description || '', live: v.snippet.liveBroadcastContent };
+}
+async function getVideos(ids) {
+  const out = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const j = await api('videos', { part: 'snippet,contentDetails', id: ids.slice(i, i + 50).join(','), maxResults: 50 });
+    j.items.forEach(v => { const m = mapVideo(v); mem.videos[m.id] = m; out.push(m); });
+  }
+  return out;
+}
+const clean = list => list.filter(v => v.live === 'none' && v.dur > cfg.shortsMax);
+async function getFeed(force) {
+  const c = store.get('feed', null);
+  if (!force && c && Date.now() - c.t < 30 * 60e3 && c.days === cfg.days && c.sm === cfg.shortsMax) { c.items.forEach(v => mem.videos[v.id] = v); return c.items; }
+  const subs = await getSubs(force);
+  const since = Date.now() - cfg.days * 864e5, ids = [];
+  await pool(subs, 6, async s => {
+    try {
+      const j = await api('playlistItems', { part: 'contentDetails', playlistId: 'UU' + s.id.slice(2), maxResults: 6 });
+      j.items.forEach(it => { const d = it.contentDetails.videoPublishedAt; if (d && Date.parse(d) > since) ids.push(it.contentDetails.videoId); });
+    } catch (e) { if (e instanceof AuthErr || e.reason === 'quotaExceeded') throw e; }
+  });
+  const items = clean(await getVideos(ids)).sort((a, b) => Date.parse(b.pub) - Date.parse(a.pub)).map(v => Object.assign({}, v, { desc: v.desc.slice(0, 1500) }));
+  store.set('feed', { t: Date.now(), days: cfg.days, sm: cfg.shortsMax, items }); return items;
+}
+async function getVideo(id) { if (mem.videos[id]) return mem.videos[id]; const r = await getVideos([id]); return r[0]; }
+
+// ====== общие куски интерфейса ======
+const app = () => $('#app');
+function nav(active) {
+  const t = [['home', 'Главная', 'home'], ['search', 'Поиск', 'search'], ['lib', 'Полка', 'library']];
+  return `<nav class="tabs">${t.map(([i, l, h]) => `<a href="#${h}" class="${active === h ? 'on' : ''}" ${active === h ? 'aria-current="page"' : `aria-label="${l}"`}>${ic(i)}${active === h ? l : ''}</a>`).join('')}</nav>`;
+}
+const backBtn = to => `<a class="back" href="${to}" aria-label="Назад" onclick="if(history.length>1){history.back();return false}">${ic('back')}</a>`;
+const dotImg = (src, letter) => `<span class="dot">${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : esc((letter || '?')[0])}</span>`;
+function card(v) {
+  return `<a class="card" href="#watch-${esc(v.id)}"><span class="thumb"><img src="${esc(v.thumb)}" alt="" loading="lazy"><span class="dur">${fmtDur(v.dur)}</span></span>
+    <span class="ctext"><span class="ttl">${esc(v.title)}</span><span class="meta">${dotImg(null, v.ch)}${esc(v.ch)} · ${ago(v.pub)}</span></span></a>`;
+}
+function row(v, sub) {
+  return `<a class="row" href="#watch-${esc(v.id)}"><span class="rt">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : ''}</span><span style="flex:1;min-width:0"><b>${esc(v.title)}</b><small>${sub != null ? sub : esc(v.ch) + (v.dur ? ' · ' + fmtDur(v.dur) : '')}</small></span></a>`;
+}
+const loading = t => `<div class="load">${esc(t || 'Загружаю…')}</div>`;
+function errBox(e) {
+  if (e instanceof AuthErr) return `<div class="wrap" style="padding-top:30px"><div class="soft">${sun}<span>Сессия закончилась — так Google защищает аккаунт. Войди ещё раз, это одно нажатие.</span></div><button class="btn" id="relogin">Войти снова</button></div>`;
+  return `<div class="wrap"><div class="err">${esc(e.message || e)}</div></div>`;
+}
+function bindErr() { const b = $('#relogin'); if (b) b.onclick = () => login(); }
+
+// ====== экраны ======
+function viewSetup() {
+  app().innerHTML = `<div class="head"><div><h1>Почти готово</h1><p>Нужен твой ключ входа Google — его получают один раз.</p></div></div>
+  <div class="wrap">
+    <ol class="steps">
+      <li>Открой <b>console.cloud.google.com</b> и создай проект.</li>
+      <li>Включи <b>YouTube Data API v3</b>.</li>
+      <li>На экране согласия OAuth выбери «Внешний», добавь себя в <b>тестовые пользователи</b>.</li>
+      <li>Создай <b>OAuth Client ID</b> типа «Веб-приложение». В «Разрешённые источники JavaScript» и «URI перенаправления» добавь:<br><code>${esc(redirectUri())}</code></li>
+      <li>Скопируй Client ID и вставь сюда.</li>
+    </ol>
+    <form id="sf" class="field"><label for="cid">Client ID</label><input class="input" id="cid" placeholder="…apps.googleusercontent.com" autocomplete="off" value="${esc(cfg.clientId)}"></form>
+    <button class="btn" id="save">Сохранить</button>
+    <button class="btn alt" id="demo">Посмотреть демо без входа</button>
+  </div>`;
+  $('#demo').onclick = startDemo;
+  const go = e => { if (e) e.preventDefault(); const v = $('#cid').value.trim(); if (!/\.apps\.googleusercontent\.com$/.test(v)) { toast('Client ID должен заканчиваться на .apps.googleusercontent.com'); return; } cfg.clientId = v; saveCfg(); render(); };
+  $('#sf').onsubmit = go; $('#save').onclick = () => go();
+}
+function viewLogin() {
+  app().innerHTML = `<div style="min-height:100vh;display:flex;flex-direction:column;padding:120px 26px 60px">
+    <div style="width:72px;height:72px;border-radius:36px;background:var(--tint);display:grid;place-items:center">${sun}</div>
+    <h1 style="margin-top:28px;font-size:32px;font-weight:900;line-height:1.15">Твой YouTube,<br>только тише</h1>
+    <p style="margin-top:14px;font-size:16px;line-height:1.5;color:var(--muted)">Подписки, плейлисты и понравившиеся — всё твоё. Без Shorts, счётчиков и бесконечной ленты.</p>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:40px">
+      <button class="btn" id="lg">Войти через Google</button>
+      <button class="btn alt" id="dm">Посмотреть демо</button>
+      <p class="center muted" style="font-size:13px;line-height:1.5">Вход на официальной странице Google.<br>Приложение только читает твою библиотеку и не видит пароль.</p>
+      <a href="#prefs" class="center muted" style="font-size:13px;padding:10px">Настройки</a>
+    </div></div>`;
+  $('#lg').onclick = () => login('select_account');
+  $('#dm').onclick = startDemo;
+}
+async function viewHome() {
+  app().innerHTML = `<div class="head"><div><h1>${greet()}</h1><p>Смотрю, что нового…</p></div></div>${loading('Собираю свежие видео с твоих каналов')}${nav('home')}`;
+  try {
+    const [me, feed] = await Promise.all([getMe(), getFeed()]);
+    const fresh = feed.filter(v => !watched[v.id]);
+    const mins = Math.round(fresh.reduce((s, v) => s + v.dur, 0) / 60);
+    const name = (me.name || '').split(' ')[0];
+    const sub = fresh.length ? `${fresh.length} ${plural(fresh.length, 'новое видео', 'новых видео', 'новых видео')} — примерно ${mins >= 60 ? Math.floor(mins / 60) + ' ч ' + (mins % 60) + ' мин' : mins + ' мин'}` : 'Всё новое уже посмотрено';
+    app().innerHTML = `<div class="head"><div><h1>${greet()}${name ? ', ' + esc(name) : ''}</h1><p>${sub}</p></div>
+      <a href="#prefs" aria-label="Настройки" style="width:44px;height:44px;flex:none;border-radius:22px;overflow:hidden;background:var(--surf);display:grid;place-items:center">${me.avatar ? `<img src="${esc(me.avatar)}" alt="" style="width:100%;height:100%;object-fit:cover" referrerpolicy="no-referrer">` : ic('gear')}</a></div>
+      <div class="wrap">
+        <a class="pill" href="#subs">Все каналы ${ic('chev', 14)}</a>
+        ${fresh.map(card).join('')}
+        <div class="soft">${sun}<span>${fresh.length ? 'Это всё новое за ' + cfg.days + ' ' + plural(cfg.days, 'день', 'дня', 'дней') + '. Дальше — тишина.' : 'Новых видео нет. Отличный момент, чтобы заняться чем-то другим.'}</span></div>
+      </div>${nav('home')}`;
+  } catch (e) { app().innerHTML = `<div class="head"><div><h1>${greet()}</h1></div></div>${errBox(e)}${nav('home')}`; bindErr(); }
+}
+async function viewWatch(id) {
+  app().innerHTML = backBtn('#home') + loading();
+  try {
+    const v = await getVideo(id);
+    if (!v) throw new Error('Видео не найдено');
+    watched[v.id] = { t: Date.now(), title: v.title, ch: v.ch, thumb: v.thumb, dur: v.dur };
+    const keys = Object.keys(watched); if (keys.length > 300) keys.sort((a, b) => watched[a].t - watched[b].t).slice(0, keys.length - 300).forEach(k => delete watched[k]);
+    store.set('watched', watched);
+    const inLater = later.some(x => x.id === v.id);
+    const desc = v.desc.length > 600 ? v.desc.slice(0, 600).trim() + '…' : v.desc;
+    app().innerHTML = `${backBtn('#home')}
+      ${cfg.demo ? `<div class="player"><img src="${esc(v.thumb)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:800;font-size:14px"><span style="width:64px;height:64px;border-radius:32px;background:rgba(0,0,0,.35);display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>В демо видео не играет</span></div>` : `<div class="player"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(v.id)}?playsinline=1&rel=0&autoplay=1" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`}
+      <div class="wrap" style="padding-top:18px">
+        <h1 style="font-size:22px;font-weight:900;line-height:1.25;margin:0 6px">${esc(v.title)}</h1>
+        <a class="pill" href="#channel-${esc(v.chId)}" style="padding-left:8px">${dotImg(null, v.ch)}<span>${esc(v.ch)}<small class="muted" style="display:block;font-size:12px;font-weight:600">${ago(v.pub)}</small></span></a>
+        <div class="acts">
+          <button id="later" class="${inLater ? 'on' : ''}" aria-pressed="${inLater}">${ic('clock', 22)}${inLater ? 'В «Позже»' : 'Позже'}</button>
+          <button id="share">${ic('share', 22)}Поделиться</button>
+          <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${ic('lib', 22)}В YouTube</a>
+        </div>
+        ${desc ? `<div class="desc">${esc(desc)}</div>` : ''}
+        <a class="linkrow" href="#talk-${esc(v.id)}">Комментарии<span class="chev">${ic('chev', 16)}</span></a>
+      </div>`;
+    $('#later').onclick = () => {
+      const i = later.findIndex(x => x.id === v.id);
+      if (i >= 0) later.splice(i, 1); else later.unshift({ id: v.id, title: v.title, ch: v.ch, thumb: v.thumb, dur: v.dur });
+      store.set('later', later); viewWatch(id);
+    };
+    $('#share').onclick = async () => {
+      const url = 'https://www.youtube.com/watch?v=' + v.id;
+      try { if (navigator.share) await navigator.share({ title: v.title, url }); else { await navigator.clipboard.writeText(url); toast('Ссылка скопирована'); } } catch (e) {}
+    };
+  } catch (e) { app().innerHTML = backBtn('#home') + errBox(e); bindErr(); }
+}
+async function viewComments(id) {
+  app().innerHTML = `${backBtn('#watch-' + id)}<div class="head" style="padding-top:4px"><div><h1>Комментарии</h1><p>Самые заметные — сверху</p></div></div>${loading()}`;
+  try {
+    let j;
+    try { j = await api('commentThreads', { part: 'snippet', videoId: id, maxResults: 40, order: 'relevance', textFormat: 'plainText' }); }
+    catch (e) { if (e.reason === 'commentsDisabled') j = { items: [] }; else throw e; }
+    const list = j.items.map(t => t.snippet.topLevelComment.snippet);
+    app().innerHTML = `${backBtn('#watch-' + id)}<div class="head" style="padding-top:4px"><div><h1>Комментарии</h1><p>${list.length ? 'Самые заметные — сверху' : 'Здесь пока тихо'}</p></div></div>
+      <div class="wrap" style="gap:10px">${list.map(c => `<div class="cm">${dotImg(c.authorProfileImageUrl, c.authorDisplayName.replace('@', ''))}<div style="flex:1;min-width:0"><div class="who">${esc(c.authorDisplayName)}<span> · ${ago(c.publishedAt)}</span></div><div class="tx">${esc(c.textDisplay)}</div></div></div>`).join('')}
+      <a class="linkrow" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">Написать комментарий в YouTube<span class="chev">${ic('chev', 16)}</span></a></div>`;
+  } catch (e) { app().innerHTML = backBtn('#watch-' + id) + errBox(e); bindErr(); }
+}
+function viewSearch() {
+  const draw = (body) => {
+    app().innerHTML = `<div class="head" style="display:block"><h1 style="margin:0 0 14px">Что посмотрим?</h1>
+      <form id="sf" class="search" role="search"><label for="q" style="position:absolute;left:-9999px">Поиск</label>${ic('search')}<input id="q" type="search" enterkeyhint="search" placeholder="Название, тема или канал" value="${esc(mem.searchQ)}" autocomplete="off"></form></div>
+      <div class="wrap" style="gap:10px">${body}</div>${nav('search')}`;
+    $('#sf').onsubmit = async e => {
+      e.preventDefault(); const q = $('#q').value.trim(); if (!q) return;
+      mem.searchQ = q; $('#q').blur(); draw(loading('Ищу без Shorts…'));
+      try {
+        const j = await api('search', { part: 'snippet', type: 'video', q, maxResults: 25, safeSearch: 'none' });
+        mem.search = clean(await getVideos(j.items.map(i => i.id.videoId).filter(Boolean)));
+        draw(results());
+      } catch (er) { draw(errBox(er)); bindErr(); }
+    };
+  };
+  const results = () => mem.search == null ? '<p class="muted" style="padding:6px">Здесь появится только то, что ты ищешь.</p>'
+    : mem.search.length ? mem.search.map(v => row(v)).join('') + '<p class="muted" style="font-size:13px;padding:6px">Shorts и трансляции убраны</p>' : '<p class="muted" style="padding:6px">Ничего не нашлось.</p>';
+  draw(results());
+}
+async function viewSubs() {
+  app().innerHTML = `${backBtn('#home')}<div class="head" style="padding-top:4px"><div><h1>Твои каналы</h1></div></div>${loading()}`;
+  try {
+    const [subs, feed] = await Promise.all([getSubs(), getFeed()]);
+    const cnt = {}; feed.forEach(v => { if (!watched[v.id]) cnt[v.chId] = (cnt[v.chId] || 0) + 1; });
+    const list = subs.slice().sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0));
+    app().innerHTML = `${backBtn('#home')}<div class="head" style="padding-top:4px"><div><h1>Твои каналы</h1><p>${subs.length} ${plural(subs.length, 'канал', 'канала', 'каналов')}, сверху — где есть новое</p></div></div>
+      <div class="wrap" style="gap:8px">${list.map(s => `<a class="row" href="#channel-${esc(s.id)}" style="min-height:64px;padding-right:16px"><span class="dot" style="width:42px;height:42px">${s.avatar ? `<img src="${esc(s.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : esc(s.title[0])}</span><span style="flex:1;font-size:16px;font-weight:800">${esc(s.title)}</span>${cnt[s.id] ? `<span class="badge">${cnt[s.id]} ${plural(cnt[s.id], 'новое', 'новых', 'новых')}</span>` : ''}</a>`).join('')}</div>`;
+  } catch (e) { app().innerHTML = backBtn('#home') + errBox(e); bindErr(); }
+}
+async function viewChannel(id) {
+  app().innerHTML = backBtn('#subs') + loading();
+  try {
+    const cj = await api('channels', { part: 'snippet,contentDetails', id });
+    const c = cj.items && cj.items[0]; if (!c) throw new Error('Канал не найден');
+    const up = c.contentDetails.relatedPlaylists.uploads;
+    const pj = await api('playlistItems', { part: 'contentDetails', playlistId: up, maxResults: 30 });
+    const vids = clean(await getVideos(pj.items.map(i => i.contentDetails.videoId)));
+    const subscribed = (store.get('subs', { items: [] }).items || []).some(s => s.id === id);
+    app().innerHTML = `${backBtn('#subs')}<div class="head" style="padding-top:4px;justify-content:flex-start;align-items:center;gap:14px">
+      <span class="dot" style="width:64px;height:64px">${thumbOf(c.snippet) ? `<img src="${esc(thumbOf(c.snippet))}" alt="" referrerpolicy="no-referrer">` : ''}</span>
+      <div><h1 style="font-size:23px">${esc(c.snippet.title)}</h1><p style="margin-top:4px;font-size:14px">${subscribed ? 'Ты подписан' : 'Ты не подписан'}</p></div></div>
+      <div class="wrap" style="gap:10px">${vids.map(v => row(v, fmtDur(v.dur) + ' · ' + ago(v.pub))).join('') || '<p class="muted">Обычных видео пока нет.</p>'}</div>`;
+  } catch (e) { app().innerHTML = backBtn('#subs') + errBox(e); bindErr(); }
+}
+async function viewLibrary() {
+  const hist = Object.keys(watched).length;
+  const head = `<div class="head"><div><h1>Твоя полка</h1><p>Всё на своих местах</p></div></div>`;
+  const tiles = `<div class="tiles">
+      <a class="tile wide" href="#later"><span class="ic">${ic('clock')}</span><span><b>Смотреть позже</b><small>${later.length} ${plural(later.length, 'видео', 'видео', 'видео')}</small></span></a>
+      <a class="tile" href="#history" style="background:#43345a"><span class="ic">${ic('hist')}</span><span><b>Смотрел здесь</b><small>${hist} видео</small></span></a>
+      <a class="tile" href="#liked" style="background:#2e405b"><span class="ic">${ic('heart')}</span><span><b>Понравившиеся</b><small>из YouTube</small></span></a></div>`;
+  app().innerHTML = head + `<div class="wrap" style="gap:18px">${tiles}${loading('Загружаю плейлисты')}</div>${nav('library')}`;
+  try {
+    const j = await api('playlists', { part: 'snippet,contentDetails', mine: 'true', maxResults: 50 });
+    const pls = j.items.map(p => `<a class="row" href="#pl-${esc(p.id)}"><span class="rt" style="width:56px;aspect-ratio:1">${thumbOf(p.snippet) ? `<img src="${esc(thumbOf(p.snippet))}" alt="" loading="lazy">` : ''}</span><span style="flex:1;min-width:0"><b>${esc(p.snippet.title)}</b><small>${p.contentDetails.itemCount} видео</small></span></a>`).join('');
+    app().innerHTML = head + `<div class="wrap" style="gap:18px">${tiles}<div style="display:flex;flex-direction:column;gap:8px"><h2>Плейлисты</h2>${pls || '<p class="muted" style="padding:6px">Своих плейлистов пока нет.</p>'}</div></div>${nav('library')}`;
+  } catch (e) { app().innerHTML = head + `<div class="wrap" style="gap:18px">${tiles}</div>` + errBox(e) + nav('library'); bindErr(); }
+}
+async function viewList(kind, id) {
+  const titles = { later: 'Смотреть позже', history: 'Смотрел здесь', liked: 'Понравившиеся', pl: 'Плейлист' };
+  const top = (t, sub) => `${backBtn('#library')}<div class="head" style="padding-top:4px"><div><h1>${esc(t)}</h1><p>${sub}</p></div></div>`;
+  app().innerHTML = top(titles[kind], '') + loading();
+  try {
+    let vids, title = titles[kind], note = '';
+    if (kind === 'later') { vids = later; note = 'Твой список в этом приложении'; }
+    else if (kind === 'history') { vids = Object.entries(watched).sort((a, b) => b[1].t - a[1].t).map(([k, w]) => Object.assign({ id: k }, w)); note = 'Видео, открытые в «тихо»'; }
+    else if (kind === 'liked') { const j = await api('videos', { part: 'snippet,contentDetails', myRating: 'like', maxResults: 50 }); vids = clean(j.items.map(mapVideo)); vids.forEach(v => mem.videos[v.id] = v); note = 'Последние 50 из YouTube'; }
+    else {
+      const [pj, ij] = await Promise.all([api('playlists', { part: 'snippet', id }), api('playlistItems', { part: 'contentDetails', playlistId: id, maxResults: 50 })]);
+      title = pj.items && pj.items[0] ? pj.items[0].snippet.title : title;
+      vids = clean(await getVideos(ij.items.map(i => i.contentDetails.videoId))); note = vids.length + ' видео';
+    }
+    const first = vids[0];
+    app().innerHTML = top(title, esc(note)) + `<div class="wrap" style="gap:10px">
+      ${first ? `<a class="btn" href="#watch-${esc(first.id)}" style="margin-bottom:4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Начать с первого</a>` : ''}
+      ${vids.map(v => row(v)).join('') || '<p class="muted" style="padding:6px">Пока пусто.</p>'}</div>`;
+  } catch (e) { app().innerHTML = top(titles[kind], '') + errBox(e); bindErr(); }
+}
+function viewSettings() {
+  const sel = (id, cur, opts) => `<select class="input" id="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(cur) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  app().innerHTML = `${backBtn('#home')}<div class="head" style="padding-top:4px"><div><h1>Тишина и уют</h1><p>${cfg.demo ? 'Демо-режим: данные ненастоящие' : loggedIn() ? 'Ты вошёл через Google' : 'Ты не вошёл'}</p></div></div>
+    <div class="wrap" style="gap:8px">
+      <div class="sw"><div>Shorts<small>Всё короче этого прячется</small></div>${sel('sm', cfg.shortsMax, [[60, 'до 1 мин'], [180, 'до 3 мин']])}</div>
+      <div class="sw"><div>Свежесть ленты<small>За сколько дней показывать новое</small></div>${sel('dy', cfg.days, [[3, '3 дня'], [7, 'неделя'], [14, '2 недели'], [30, 'месяц']])}</div>
+      <div class="sw"><div>Напомнить отдохнуть<small>После стольких минут просмотра</small></div>${sel('rs', cfg.rest, [[0, 'не надо'], [30, '30 мин'], [45, '45 мин'], [60, '1 час']])}</div>
+      <button class="btn alt" id="rf" style="margin-top:8px">Обновить ленту</button>
+      <div class="field" style="margin-top:14px"><label for="cid">Client ID Google</label><input class="input" id="cid" value="${esc(cfg.clientId)}" autocomplete="off"></div>
+      ${loggedIn() ? `<button class="btn alt" id="lo" style="margin-top:8px">${ic('out')}${cfg.demo ? 'Выйти из демо' : 'Выйти из аккаунта'}</button>` : `<button class="btn" id="li" style="margin-top:8px">Войти через Google</button>`}
+      <p class="muted" style="font-size:12px;line-height:1.5;padding:10px 6px">«Смотреть позже» и история здесь свои: YouTube не отдаёт их сторонним приложениям. Видео идёт через официальный плеер YouTube, поэтому реклама в нём может быть — без неё только с YouTube Premium.</p>
+    </div>`;
+  const upd = () => { cfg.shortsMax = +$('#sm').value; cfg.days = +$('#dy').value; cfg.rest = +$('#rs').value; const c = $('#cid').value.trim(); if (c) cfg.clientId = c; saveCfg(); };
+  ['sm', 'dy', 'rs'].forEach(k => $('#' + k).onchange = () => { upd(); toast('Сохранено'); });
+  $('#cid').onchange = () => { upd(); toast('Сохранено'); };
+  $('#rf').onclick = () => { store.del('feed'); store.del('subs'); location.hash = '#home'; };
+  if ($('#lo')) $('#lo').onclick = logout;
+  if ($('#li')) $('#li').onclick = () => login('select_account');
+}
+
+// ====== роутер ======
+function render() {
+  window.scrollTo(0, 0);
+  const h = location.hash.slice(1) || 'home';
+  if (h === 'prefs') return viewSettings();
+  if (!cfg.clientId && !cfg.demo) return viewSetup();
+  if (!loggedIn()) return viewLogin();
+  const [r, ...rest] = h.split('-'); const arg = rest.join('-');
+  switch (r) {
+    case 'watch': return viewWatch(arg);
+    case 'talk': return viewComments(arg);
+    case 'search': return viewSearch();
+    case 'subs': return viewSubs();
+    case 'channel': return viewChannel(arg);
+    case 'library': return viewLibrary();
+    case 'later': case 'history': case 'liked': return viewList(r);
+    case 'pl': return viewList('pl', arg);
+    default: return viewHome();
+  }
+}
+
+// ====== напоминание об отдыхе ======
+let restShown = false;
+setInterval(() => {
+  if (!cfg.rest || document.hidden || !location.hash.startsWith('#watch-')) return;
+  let s = 0; try { s = +sessionStorage.getItem('tiho_watch') || 0; s += 30; sessionStorage.setItem('tiho_watch', s); } catch (e) {}
+  if (!restShown && s >= cfg.rest * 60) { restShown = true; toast('Ты смотришь уже ' + cfg.rest + ' минут. Может, небольшой перерыв?', 'Хорошо'); }
+}, 30000);
+
+takeTokenFromUrl();
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
